@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="contact-section">
+
+    <div class="contact-wrapper">
+
+        <!-- LEFT SIDE IMAGE -->
+        <div class="register-image">
+            <img src="/static/images/gym 2.jpg" alt="Gym Image">
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        <div class="contact-form-box">
+
+            <h2>Get In Touch 💬</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    {{ form.name }}
+                </div>
+
+                <div class="input-group">
+                    {{ form.email }}
+                </div>
+
+                <div class="input-group">
+                    {{ form.message }}
+                </div>
+
+                <button type="submit" class="contact-btn">
+                    Send Message 🚀
+                </button>
+            </form>
+
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

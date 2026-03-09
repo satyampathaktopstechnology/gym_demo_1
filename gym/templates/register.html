@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-overlay">
+
+        <div class="register-container">
+
+            <!-- Left Image -->
+            <div class="register-image">
+                <img src="{% static 'images/gym.jpg' %}" alt="Gym Image">
+            </div>
+
+            <!-- Right Form -->
+            <div class="register-card">
+
+                <h2>Join Our Gym 💪</h2>
+                <p class="subtitle">Start Your Fitness Journey Today</p>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                    <div class="form-group">
+
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+
+                        <small class="error">
+                            {{ field.errors }}
+                        </small>
+
+                    </div>
+                    {% endfor %}
+
+                    <!-- Correct Submit Button -->
+                    <button type="submit" class="register-btn">
+                        Register Now
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

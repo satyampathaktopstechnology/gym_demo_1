@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/membership.css' %}">
+
+<div class="membership-container">
+
+    <h2 class="title">Membership Plans</h2>
+
+    <div class="plans">
+
+        {% for plan in plans %}
+
+        <div class="plan-card">
+
+            <h3>{{ plan.name }}</h3>
+
+            <p class="price">₹ {{ plan.price }}</p>
+
+            <p class="duration">{{ plan.duration }}</p>
+
+            <a href="{% url 'register' %}" class="btn">Join Now</a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No membership plans available</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

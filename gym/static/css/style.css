@@ -1,0 +1,903 @@
+/* ===== NAVBAR MAIN ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background: rgba(0, 0, 0);
+    border-bottom: 2px solid red;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.8s ease-in-out;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    color: red;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: glowLogo 2s infinite alternate;
+}
+
+/* Logo glow animation */
+@keyframes glowLogo {
+    from { text-shadow: 0 0 5px red; }
+    to { text-shadow: 0 0 20px red; }
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+    padding: 5px 0;
+}
+
+Hover Color
+.nav-links a:hover {
+     color: red;
+}
+
+/* Animated Underline Effect */
+.nav-links li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: red;
+    transition: 0.4s ease;
+}
+
+.nav-links li:hover::after {
+    width: 100%;
+} 
+
+/* ===== SLIDE DOWN ANIMATION ===== */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+    }
+}
+
+
+/* 
+.form-box {
+    max-width: 400px;
+    margin: auto;
+    background: #111;
+    padding: 20px;
+    border: 1px solid red;
+    border-radius: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    background: #000;
+    color: white;
+    border: 1px solid red;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    background: red;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}                     */
+
+
+
+
+
+
+
+/* ===== BACKGROUND SECTION ===== */
+.register-section {
+    background: url("../images/gym2.jpg") no-repeat center center/cover;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-overlay {
+    background: rgba(0, 0, 0, 0.85);
+    width: 100%;
+    padding: 60px 25px;
+}
+
+/* ===== CONTAINER ===== */
+.register-container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* ===== LEFT IMAGE ===== */
+.register-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px red;
+}
+
+/* ===== FORM CARD ===== */
+.register-card {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid red;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.register-card h2 {
+    color: red;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    border: 1px solid red;
+    border-radius: 5px;
+    color: white;
+}
+
+/* ===== BUTTON ===== */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: red;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: darkred;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .register-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .register-image img {
+        max-width: 300px;
+    }
+}
+
+
+
+
+
+/* ===== PAGE FADE IN ===== */
+ .register-overlay {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+} 
+
+
+
+
+
+
+/* ===== IMAGE SLIDE ===== */
+ .register-image {
+    animation: slideLeft 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ===== FORM SLIDE ===== */
+ .register-card {
+    animation: slideRight 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}  
+
+
+
+
+ .register-image img {
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+} 
+
+
+
+
+.submit-btn {
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 5px red;
+    }
+    50% {
+        box-shadow: 0 0 20px red;
+    }
+    100% {
+        box-shadow: 0 0 5px red;
+    }
+} 
+
+
+
+.form-group input,
+.form-group select {
+    transition: 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px red;
+} 
+
+
+
+
+
+
+
+/* ===== home page ===== */
+/* ===== HERO SECTION ===== */
+.hero {
+    height: 90vh;
+    background: url("../images/hero.jpg") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    animation: fadeInHero 1.5s ease;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    color: red;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.hero-btn {
+    padding: 12px 30px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: darkred;
+    box-shadow: 0 0 15px red;
+}
+
+/* ===== HERO ANIMATION ===== */
+@keyframes fadeInHero {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MEMBERSHIP SECTION ===== */
+.membership-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: #000;
+}
+
+.section-title {
+    font-size: 35px;
+    color: red;
+    margin-bottom: 40px;
+}
+
+.membership-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* ===== MEMBERSHIP CARD ===== */
+.membership-card {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid red;
+    width: 280px;
+    transition: 0.4s;
+    position: relative;
+}
+
+.membership-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px red;
+}
+
+.membership-card h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 30px;
+    color: red;
+    margin: 15px 0;
+}
+
+.duration {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.plan-btn {
+    padding: 10px 20px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.plan-btn:hover {
+    background: darkred;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .membership-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+
+
+
+/* ===== TRAINER SECTION ===== */
+.trainer-section {
+    padding: 30px 10px;
+    background: #000;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    color: red;
+    margin-bottom: 25px;
+}
+
+/* ===== CONTAINER ===== */
+.trainer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+/* ===== CARD ===== */
+.trainer-card {
+    display: flex;
+    align-items: center;
+    background: #111;
+    width: 600px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    border: 1px solid #222;
+}
+
+.trainer-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px red;
+}
+
+/* ===== IMAGE ===== */
+.trainer-img img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* ===== INFO ===== */
+.trainer-info {
+    padding: 15px;
+    text-align: left;
+}
+
+.trainer-info h2 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.trainer-info h4 {
+    color: red;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.trainer-bio {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 6px;
+}
+
+.certifications {
+    font-size: 11px;
+    color: red;
+    margin-bottom: 8px;
+}
+
+/* ===== BUTTON ===== */
+.trainer-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+    background: red;
+    color: #fff;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.trainer-btn:hover {
+    background: #fff;
+    color: red;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .trainer-card {
+        flex-direction: column;
+        width: 90%;
+        text-align: center;
+    }
+
+    .trainer-info {
+        text-align: center;
+    }
+
+    .trainer-img img {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+.trainer-card {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.trainer-card:nth-child(2) { animation-delay: 0.2s; }
+.trainer-card:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+/* ===== CLASS SECTION ===== */
+.class-section {
+    padding: 40px 10px;
+    background: #000;
+    text-align: center;
+}
+
+.section-title {
+    color: red;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* ===== CONTAINER ===== */
+.class-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+/* ===== CARD ===== */
+.class-card {
+    display: flex;
+    align-items: center;
+    width: 700px;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    border: 1px solid #222;
+}
+
+.class-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 18px red;
+}
+
+/* ===== IMAGE ===== */
+.class-img img {
+    width: 220px;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* ===== INFO ===== */
+.class-info {
+    padding: 15px;
+    text-align: left;
+}
+
+.class-info h2 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.trainer-name {
+    color: red;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.class-time,
+.level {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.description {
+    font-size: 12px;
+    color: #ccc;
+    margin: 6px 0;
+}
+
+/* ===== DAY BADGE ===== */
+.class-day {
+    display: inline-block;
+    background: red;
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+/* ===== BUTTON ===== */
+.join-btn {
+    padding: 5px 14px;
+    font-size: 12px;
+    background: red;
+    color: #fff;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.join-btn:hover {
+    background: #fff;
+    color: red;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .class-card {
+        flex-direction: column;
+        width: 95%;
+        text-align: center;
+    }
+
+    .class-info {
+        text-align: center;
+    }
+
+    .class-img img {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+
+
+/* ===== LEFT RIGHT ZIGZAG EFFECT ===== */
+
+/* Even cards reverse */
+.trainer-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Smooth animation */
+.trainer-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.trainer-card:nth-child(2) { animation-delay: 0.2s; }
+.trainer-card:nth-child(3) { animation-delay: 0.4s; }
+.trainer-card:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+/* ===== SECTION ===== */
+.contact-section {
+    background: #000;
+    padding: 60px 20px;
+}
+
+/* ===== WRAPPER ===== */
+.contact-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* ===== IMAGE ===== */
+.contact-image img {
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px red;
+}
+
+/* ===== FORM BOX ===== */
+.contact-form-box {
+    background: rgba(17, 17, 17, 0.9);
+    padding: 35px;
+    width: 380px;
+    border-radius: 15px;
+    border: 1px solid #222;
+}
+
+.contact-form-box h2 {
+    color: red;
+    margin-bottom: 20px;
+}
+
+/* ===== INPUTS ===== */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: red;
+    outline: none;
+    box-shadow: 0 0 8px red;
+}
+
+/* ===== BUTTON ===== */
+.contact-btn {
+    width: 100%;
+    padding: 12px;
+    background: red;
+    border: none;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: white;
+    color: red;
+}
+
+/* ===== SOCIAL ===== */
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: #ccc;
+    margin-right: 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.social-links a:hover {
+    color: red;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+
+    .contact-image img {
+        width: 100%;
+    }
+}
+
+
+
+
+.dashboard-section {
+    background: #000;
+    color: white;
+    padding: 50px;
+    text-align: center;
+}
+
+.dashboard-card {
+    background: #111;
+    padding: 25px;
+    margin: auto;
+    width: 400px;
+    border-radius: 12px;
+    border: 1px solid #222;
+}
+
+.dashboard-card h3 {
+    color: red;
+}
+ 
+
+
+
+
+
+/* memershib section

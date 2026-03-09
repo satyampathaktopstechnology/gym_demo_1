@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Transform Your Body 💪</h1>
+        <p>Join the best gym in the city and start your fitness journey today.</p>
+        <a href="/register/" class="hero-btn">Join Now</a>
+    </div>
+</section>
+
+
+<h3>Our Services</h3>
+
+<ul>
+<li>Cardio Training</li>
+<li>Strength Training</li>
+<li>Yoga</li>
+<li>Personal Trainer</li>
+</ul>
+
+
+<!-- ===== MEMBERSHIP SECTION ===== -->
+<section class="membership-section">
+
+    <h2 class="section-title">Our Membership Plans</h2>
+
+    <div class="membership-container">
+        {% for m in memberships %}
+        <div class="membership-card">
+            <h3>{{ m.name }}</h3>
+            <div class="price">₹{{ m.price }}</div>
+            <p class="duration">{{ m.duration }}</p>
+            <a href="/register/" class="plan-btn">Choose Plan</a>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

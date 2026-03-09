@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="trainer-section">
+
+    <h1 class="section-title">Meet Our Expert Trainers 💪</h1>
+    <p class="section-subtitle">Certified professionals dedicated to your fitness success.</p>
+
+    <div class="trainer-container">
+
+        {% for t in trainers %}
+        <div class="trainer-card">
+
+            <div class="trainer-img">
+                <img src="{{ t.image.url }}" alt="{{ t.name }}">
+                <span class="experience-badge">{{ t.experience }}+ Years</span>
+            </div>
+
+            <div class="trainer-info">
+                <h2>{{ t.name }}</h2>
+                <h4>{{ t.specialty }}</h4>
+
+                <p class="trainer-bio">
+                    {{ t.bio }}
+                </p>
+
+                <p class="certifications">
+                    <strong>Certifications:</strong> {{ t.certifications }}
+                </p>
+
+                <a href="/register/" class="trainer-btn">Train With Me</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

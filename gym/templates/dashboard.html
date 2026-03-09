@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% if member %}
+<h2>Welcome {{ member.user.username }}</h2>
+<p>Phone: {{ member.phone }}</p>
+<p>Membership: {{ member.membership_plan }}</p>
+{% else %}
+<p>No membership found.</p>
+<a href="{% url 'register' %}">Register Membership</a>
+{% endif %}
